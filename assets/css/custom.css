@@ -1,0 +1,328 @@
+/* ====================================================== 
+   RESET & BASE STYLES 
+   ====================================================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#wrapper {
+    display: flex !important;
+    width: 100vw;
+    height: 100vh !important;
+    overflow: hidden !important;
+}
+
+#content-wrapper {
+    flex-grow: 1;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-body);
+    transition: background-color 0.3s ease;
+}
+
+/* ====================================================== 
+   VARIABLES (LIGHT & DARK THEME) 
+   ====================================================== */
+:root {
+    /* Light Mode Colors */
+    --primary-color: #4e73df;
+    --dark-navy: #344767;
+    --bg-body: #f8f9fc;
+    --bg-sidebar: #ffffff;
+    --bg-navbar: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #67748e;
+    --text-heading: #344767;
+    --border-color: #e3e6f0;
+    --shadow-sm: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme {
+    /* Dark Mode Colors - Navbar & Sidebar Samakan di sini */
+    --bg-body: #1a202c;
+    --bg-sidebar: #2d3748; 
+    --bg-navbar: #2d3748; 
+    --bg-card: #2d3748;
+    --text-main: #cbd5e0;
+    --text-heading: #ffffff;
+    --border-color: #4a5568;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ====================================================== 
+   SIDEBAR STYLING 
+   ====================================================== */
+.custom-sidebar {
+    width: 238px !important;
+    height: 100vh !important;
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: flex !important;
+    flex-direction: column;
+    background-color: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-color);
+    z-index: 1000;
+    transition: all 0.3s ease;
+
+    /* scroll bar */
+    overflow-y: auto !important; 
+    overflow-x: hidden;
+}
+
+.custom-sidebar .nav-item .nav-link {
+    color: var(--text-main) !important;
+    margin: 5px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.custom-sidebar .nav-item .nav-link i {
+    color: var(--text-main);
+    margin-right: 10px;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.custom-sidebar .nav-item.active .nav-link {
+    background-color: rgba(78, 115, 223, 0.1) !important;
+    color: var(--primary-color) !important;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+
+.custom-sidebar .nav-item.active .nav-link i {
+    color: var(--primary-color) !important;
+}
+
+.custom-sidebar .nav-link:hover {
+    color: var(--primary-color) !important;
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+/* Sidebar Profile Card */
+.sidebar-card {
+    margin: auto 15px 1.5rem 15px !important;
+    background: var(--bg-body) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+/* ====================================================== 
+   NAVBAR STYLING 
+   ====================================================== */
+.custom-navbar {
+    background-color: var(--bg-navbar) !important; /* Warna sama dengan Sidebar */
+    border-bottom: 1px solid var(--border-color);
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    padding: 0.5rem 1rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
+
+.custom-navbar .navbar-brand{
+    font-weight: bold;
+}
+
+/* Default (Desktop) */
+.dark-mode-btn {
+    margin-left: 10px;
+    width: auto;
+}
+
+/* Warna teks di navbar saat dark mode */
+body.dark-theme .custom-navbar .text-gray-600 {
+    color: var(--text-main) !important;
+}
+
+/* UNTUK DROPDOWN PROFILE DAN LOGOUT */
+.dropdown-menu .dropdown-item{
+    background-color: var(--bg-card) !important;
+    color: #000000;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: #4882e6 !important;
+    color: #000000;
+}
+
+
+/* ====================================================== 
+   TABLE & CARD STYLING 
+   ====================================================== */
+.card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.custom-table {
+    border-collapse: separate !important;
+    border-spacing: 0 12px !important;
+}
+
+.custom-table thead {
+    color: var(--primary-color);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.custom-table tbody tr {
+    background-color: var(--bg-card);
+    transition: all 0.3s ease;
+}
+
+.table.custom-table tbody tr:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.custom-table tbody td {
+    border: none !important;
+    padding: 15px;
+    color: var(--text-main);
+}
+
+/* DataTables Filter Styling */
+.dataTables_filter input {
+    border-radius: 50px !important;
+    padding: 8px 20px !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    outline: none !important;
+}
+
+/* ====================================================== 
+   UTILITIES & THEME TOGGLE 
+   ====================================================== */
+body.dark-theme {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main);
+}
+
+body.dark-theme #content-wrapper,
+body.dark-theme .container-fluid,
+body.dark-theme #content {
+    background-color: var(--bg-body) !important;
+}
+
+body.dark-theme .modal-content{
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-theme .modal-footer button{
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3, 
+body.dark-theme h4, body.dark-theme h5, body.dark-theme h6,
+body.dark-theme .font-weight-bold, body.dark-theme .text-dark {
+    color: var(--text-heading) !important;
+}
+
+.logout-icon:hover {
+    color: #e74a3b !important;
+    transform: scale(1.1);
+}
+
+/* ====================================================== 
+   RESPONSIVE SIDEBAR FOR MOBILE
+   ====================================================== */
+@media (max-width: 768px) {
+    /* Sembunyikan sidebar secara default di mobile */
+    .custom-sidebar {
+        width: 0 !important;
+        position: fixed !important;
+        left: -100%; /* Sembunyikan jauh ke kiri */
+        transition: all 0.3s ease-in-out !important;
+        z-index: 1050;
+    }
+
+    /* Saat tombol menu di klik (toggled) */
+    .sidebar.toggled {
+        width: 120px !important; /* Lebar saat terbuka di mobile */
+        left: 0 !important; /* Geser ke posisi terlihat */
+        display: block !important;
+        box-shadow: 10px 0 20px rgba(0,0,0,0.2);
+    }
+
+    /* Pastikan sidebar card (profil) muncul jika diinginkan di mobile saat terbuka */
+    .sidebar.toggled .sidebar-card {
+        display: flex !important;
+        margin: auto 15px 1.5rem 15px !important;
+        padding: 12px;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 12px !important;
+    }
+
+    /* Overlay (Opsional: Agar konten di belakang meredup saat menu buka) */
+    .sidebar.toggled + #content-wrapper::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+        z-index: 1040;
+    }
+    
+    /* Atur padding konten agar tidak berantakan */
+    #content-wrapper {
+        padding-left: 0 !important;
+    }
+
+    /* Sembunyikan sidebar secara default di mobile sebelum JS jalan */
+    #accordionSidebar:not(.toggled) {
+        display: none;
+    }
+    
+    #accordionSidebar.toggled {
+        display: block !important;
+        position: fixed;
+        z-index: 1050;
+        height: 100vh !important; /* Memastikan tinggi penuh layar */
+        overflow-y: auto !important; /* Mengaktifkan scroll di mobile */
+    }
+
+    .dark-mode-btn {
+        margin-left: 0 !important;
+        width: 100%;
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    /* .dark-mode-btn i {
+        margin-right: 5px;
+    } */
+    
+}

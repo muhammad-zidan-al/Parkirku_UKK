@@ -1,0 +1,26 @@
+body.dark-theme .topbar,
+body.dark-theme .navbar,
+body.dark-theme .custom-navbar {
+    background-color: var(--bg-card) !important;
+}
+
+body.dark-theme .container-fluid {
+    background-color: var(--bg-body) !important;
+}
+
+body.dark-theme .bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+body.dark-theme .card-header {
+    background-color: var(--bg-card) !important;
+    color: var(--text-heading);
+}
+
+body.dark-theme .dropdown-menu {
+    background-color: var(--bg-card) !important;
+}
+
+body.dark-theme .table {
+    background-color: var(--bg-card) !important;
+}
